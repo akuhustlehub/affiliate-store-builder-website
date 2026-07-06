@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Affiliate Store Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --text: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --accent: #22c55e;
+            --accent-dark: #16a34a;
+            --accent-light: #4ade80;
+            --border: #333333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+            min-height: calc(100vh - 100px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: var(--accent);
+            background-color: var(--bg-tertiary);
+        }
+
+        /* Main Article */
+        .article {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+
+        .article h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .article h2 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .article h3 {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .article p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .article ul,
+        .article ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .article li {
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .code-block {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block code {
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .highlight {
+            background-color: var(--bg-tertiary);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">🚀 Affiliate Store Builder</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="examples.html">Examples</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Getting Started</h3>
+                <ul>
+                    <li><a href="#overview" class="active">Overview</a></li>
+                    <li><a href="#quick-start">Quick Start</a></li>
+                    <li><a href="#architecture">Architecture</a></li>
+                </ul>
+
+                <h3 style="margin-top: 2rem;">Features</h3>
+                <ul>
+                    <li><a href="#countdown">Countdown Timer</a></li>
+                    <li><a href="#email-popup">Email Popup</a></li>
+                    <li><a href="#affiliate-cards">Affiliate Cards</a></li>
+                    <li><a href="#notifications">Notifications</a></li>
+                </ul>
+
+                <h3 style="margin-top: 2rem;">Customization</h3>
+                <ul>
+                    <li><a href="#colors">Colors & Theme</a></li>
+                    <li><a href="#content">Content</a></li>
+                    <li><a href="#products">Products</a></li>
+                </ul>
+
+                <h3 style="margin-top: 2rem;">Deployment</h3>
+                <ul>
+                    <li><a href="#testing">Testing</a></li>
+                    <li><a href="#checklist">Checklist</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Article -->
+            <article class="article">
+                <h1 id="overview">Documentation</h1>
+                <p>Complete guide to using the Affiliate Store Builder skill to create high-converting affiliate marketing stores.</p>
+
+                <h2 id="quick-start">Quick Start</h2>
+                <p>Get your first affiliate store running in 3 steps:</p>
+
+                <h3>1. Initialize Project</h3>
+                <div class="code-block">
+                    <code>webdev_init_project --project-name my-store --template web-db-user</code>
+                </div>
+
+                <h3>2. Generate Boilerplate</h3>
+                <div class="code-block">
+                    <code>python /home/ubuntu/skills/affiliate-store-builder/scripts/generate_affiliate_store.py \<br>&nbsp;&nbsp;/home/ubuntu/my-store \<br>&nbsp;&nbsp;--store-name "My Store" \<br>&nbsp;&nbsp;--affiliate-links "https://link1.com,https://link2.com,https://link3.com"</code>
+                </div>
+
+                <h3>3. Follow Workflow</h3>
+                <p>Read <span class="highlight">references/implementation_workflow.md</span> for complete step-by-step guide.</p>
+
+                <h2 id="architecture">Architecture</h2>
+                <p>The skill provides a complete architecture with frontend, backend, and database components:</p>
+
+                <h3>Frontend</h3>
+                <ul>
+                    <li>Navigation bar with brand</li>
+                    <li>Hero section with urgency messaging</li>
+                    <li>Countdown timer (HH:MM:SS + human-readable)</li>
+                    <li>Affiliate product cards</li>
+                    <li>Email capture popup</li>
+                    <li>Footer with links</li>
+                </ul>
+
+                <h3>Backend</h3>
+                <ul>
+                    <li><span class="highlight">emailSubscriptions</span> table for storing signups</li>
+                    <li><span class="highlight">subscriptions.subscribe</span> tRPC endpoint</li>
+                    <li>Form validation and error handling</li>
+                    <li>Owner notifications on signup</li>
+                </ul>
+
+                <h3>Design</h3>
+                <ul>
+                    <li>Dark theme (OKLCH 0.1 lightness)</li>
+                    <li>Green accents (OKLCH hue 142.5)</li>
+                    <li>High contrast for readability</li>
+                    <li>Mobile-responsive layout</li>
+                </ul>
+
+                <h2 id="countdown">Countdown Timer</h2>
+                <p>Creates urgency by displaying time remaining until offer expires:</p>
+                <ul>
+                    <li>Displays in both technical (HH:MM:SS) and human-readable format</li>
+                    <li>Automatically resets when reaching zero</li>
+                    <li>Configurable duration (default 2 hours)</li>
+                    <li>Transparent reset behavior</li>
+                </ul>
+
+                <h2 id="email-popup">Email Popup</h2>
+                <p>Captures leads with customizable incentive offer:</p>
+                <ul>
+                    <li>Appears after 3 seconds on page load</li>
+                    <li>Customizable incentive text</li>
+                    <li>Required name and email fields</li>
+                    <li>Client and server-side validation</li>
+                    <li>Success/error notifications</li>
+                </ul>
+
+                <h2 id="affiliate-cards">Affiliate Cards</h2>
+                <p>Showcase multiple affiliate products in responsive grid:</p>
+                <ul>
+                    <li>1 column on mobile, 3 columns on desktop</li>
+                    <li>Product icon, name, and description</li>
+                    <li>3 key features per product</li>
+                    <li>CTA button linking to affiliate URL</li>
+                    <li>Links open in new tab securely</li>
+                </ul>
+
+                <h2 id="notifications">Owner Notifications</h2>
+                <p>Receive instant alerts when users sign up:</p>
+                <ul>
+                    <li>Called on every subscription</li>
+                    <li>Includes subscriber name and email</li>
+                    <li>Graceful error handling</li>
+                    <li>Doesn't block user experience</li>
+                </ul>
+
+                <h2 id="colors">Customizing Colors & Theme</h2>
+                <p>Change the accent color by modifying the OKLCH hue value:</p>
+                <div class="code-block">
+                    <code>--accent: oklch(0.6 0.15 142.5); /* Change 142.5 to your hue */</code>
+                </div>
+                <p>Common hues: Green 142.5, Blue 260, Purple 290, Red 30</p>
+
+                <h2 id="content">Customizing Content</h2>
+                <p>Update store name, incentive text, and trust signals:</p>
+                <ul>
+                    <li>Store name in navigation</li>
+                    <li>Hero section headline and description</li>
+                    <li>Email popup incentive text</li>
+                    <li>Trust signals (members, paid out, support)</li>
+                </ul>
+
+                <h2 id="products">Adding Affiliate Products</h2>
+                <p>Duplicate the affiliate card component and customize:</p>
+                <ul>
+                    <li>Product name and description</li>
+                    <li>Icon or branding image</li>
+                    <li>3 key features</li>
+                    <li>CTA button text</li>
+                    <li>Affiliate link URL</li>
+                </ul>
+
+                <h2 id="testing">Testing</h2>
+                <p>The skill includes comprehensive testing patterns:</p>
+                <ul>
+                    <li>Unit tests for subscription endpoint</li>
+                    <li>Validation tests for form inputs</li>
+                    <li>Notification tests for owner alerts</li>
+                    <li>Error handling tests</li>
+                </ul>
+                <p>Run tests with: <span class="highlight">pnpm test</span></p>
+
+                <h2 id="checklist">Deployment Checklist</h2>
+                <ul>
+                    <li>Update todo.md marking all items complete</li>
+                    <li>Run <span class="highlight">pnpm check</span> (TypeScript)</li>
+                    <li>Run <span class="highlight">pnpm test</span> (all tests passing)</li>
+                    <li>Test countdown timer functionality</li>
+                    <li>Test affiliate links open correctly</li>
+                    <li>Test email popup form submission</li>
+                    <li>Verify mobile responsiveness</li>
+                    <li>Save checkpoint: <span class="highlight">webdev_save_checkpoint</span></li>
+                    <li>Click Publish button in Management UI</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Affiliate Store Builder. Built with Manus. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Highlight active sidebar link
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.sidebar a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

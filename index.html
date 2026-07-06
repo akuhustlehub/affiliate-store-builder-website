@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Store Builder - Build High-Converting Affiliate Marketing Stores</title>
+    <meta name="description" content="Create production-ready affiliate marketing stores with dark theme, countdown timers, email capture, and owner notifications. Complete skill with templates, guides, and automation tools.">
+    <meta name="keywords" content="affiliate marketing, store builder, email capture, countdown timer, lead generation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --text: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --accent: #22c55e;
+            --accent-dark: #16a34a;
+            --accent-light: #4ade80;
+            --border: #333333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero .container {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-tertiary);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+            border-color: var(--accent);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        /* What's Included */
+        .whats-included {
+            padding: 4rem 0;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .included-item {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .included-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .included-item ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .included-item li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .included-item li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Quick Start */
+        .quick-start {
+            padding: 4rem 0;
+        }
+
+        .code-block {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block code {
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            padding: 4rem 0;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .use-case {
+            background-color: var(--bg);
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .use-case h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .use-case p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat {
+            padding: 2rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        footer h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🚀 Affiliate Store Builder</a>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#whats-included">What's Included</a></li>
+                <li><a href="#quick-start">Quick Start</a></li>
+                <li><a href="#use-cases">Use Cases</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Build High-Converting Affiliate Marketing Stores</h1>
+            <p>A production-ready skill with templates, guides, and automation tools. Create affiliate stores with dark theme, countdown timers, email capture, and instant owner notifications.</p>
+            <div class="cta-buttons">
+                <a href="#quick-start" class="btn btn-primary">Get Started</a>
+                <a href="https://github.com" class="btn btn-secondary">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container" style="display: contents;">
+            <div class="stat">
+                <div class="stat-number">2-3</div>
+                <div class="stat-label">Hours to Deploy</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Reusable Files</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Production Ready</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Customizable</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Countdown Timer</h3>
+                    <p>Create urgency with auto-resetting countdown timers that display in both technical and human-readable formats.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3>Email Capture</h3>
+                    <p>Customizable email popup with form validation, incentive offers, and instant owner notifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Dark Theme</h3>
+                    <p>Professional dark theme with vibrant green accents using OKLCH color space for optimal contrast.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Affiliate Cards</h3>
+                    <p>Responsive product cards showcasing multiple affiliate links with clear CTAs and trust signals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Responsive</h3>
+                    <p>Fully responsive design that works perfectly on all devices and screen sizes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Owner Notifications</h3>
+                    <p>Instant notifications with subscriber details. Graceful error handling that doesn't block users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Included -->
+    <section class="whats-included" id="whats-included">
+        <div class="container">
+            <h2 class="section-title">What's Included</h2>
+            <div class="included-grid">
+                <div class="included-item">
+                    <h4>📖 Documentation</h4>
+                    <ul>
+                        <li>Complete SKILL.md guide</li>
+                        <li>Architecture deep dive</li>
+                        <li>Implementation workflow</li>
+                        <li>Troubleshooting guide</li>
+                    </ul>
+                </div>
+                <div class="included-item">
+                    <h4>🎯 Templates</h4>
+                    <ul>
+                        <li>Database schema (TypeScript)</li>
+                        <li>Email popup component</li>
+                        <li>Dark theme CSS variables</li>
+                        <li>Ready to customize</li>
+                    </ul>
+                </div>
+                <div class="included-item">
+                    <h4>⚙️ Automation</h4>
+                    <ul>
+                        <li>Boilerplate generator script</li>
+                        <li>Configuration templates</li>
+                        <li>Environment setup</li>
+                        <li>Quick reference README</li>
+                    </ul>
+                </div>
+                <div class="included-item">
+                    <h4>✅ Testing</h4>
+                    <ul>
+                        <li>Vitest examples</li>
+                        <li>Validation patterns</li>
+                        <li>Error handling</li>
+                        <li>Deployment checklist</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section class="quick-start" id="quick-start">
+        <div class="container">
+            <h2 class="section-title">Quick Start in 3 Steps</h2>
+            
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--accent);">Step 1: Initialize Project</h3>
+            <div class="code-block">
+                <code>webdev_init_project --project-name my-store --template web-db-user</code>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--accent);">Step 2: Generate Boilerplate</h3>
+            <div class="code-block">
+                <code>python /home/ubuntu/skills/affiliate-store-builder/scripts/generate_affiliate_store.py \<br>&nbsp;&nbsp;/home/ubuntu/my-store \<br>&nbsp;&nbsp;--store-name "My Store" \<br>&nbsp;&nbsp;--affiliate-links "https://link1.com,https://link2.com,https://link3.com"</code>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--accent);">Step 3: Follow Workflow</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Read <code style="background: var(--bg-secondary); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">references/implementation_workflow.md</code> for step-by-step implementation guide covering database setup, backend, frontend, testing, and deployment.</p>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="use-cases" id="use-cases">
+        <div class="container">
+            <h2 class="section-title">Perfect For</h2>
+            <div class="use-case-grid">
+                <div class="use-case">
+                    <h4>🛍️ Affiliate Marketing</h4>
+                    <p>Promote multiple affiliate products with high-conversion design and urgency mechanisms.</p>
+                </div>
+                <div class="use-case">
+                    <h4>📊 Lead Generation</h4>
+                    <p>Capture qualified leads with incentive-based email signups and instant notifications.</p>
+                </div>
+                <div class="use-case">
+                    <h4>🚀 SaaS Launches</h4>
+                    <p>Launch new products with professional landing pages and email list building.</p>
+                </div>
+                <div class="use-case">
+                    <h4>💼 Agency Projects</h4>
+                    <p>Rapidly build client projects with consistent branding and proven conversion patterns.</p>
+                </div>
+                <div class="use-case">
+                    <h4>📱 Multi-Store</h4>
+                    <p>Build multiple affiliate stores quickly using the same proven framework.</p>
+                </div>
+                <div class="use-case">
+                    <h4>🎯 Niche Markets</h4>
+                    <p>Target specific niches with customizable affiliate products and messaging.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Example -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="section-title">Real-World Example: Akuhustlehub</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                The Akuhustlehub project demonstrates a complete implementation built with this skill. It went from zero to production-ready in 2-3 hours with dark theme, countdown timer, three affiliate products, email capture, database storage, and full test coverage.
+            </p>
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border); border-radius: 0.5rem; padding: 2rem; text-align: center;">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">View the live example:</p>
+                <a href="https://aku-store-2lumcagb.manus.space" class="btn btn-primary" target="_blank">Visit Akuhustlehub →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Skill</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Templates</a></li>
+                    <li><a href="#">Examples</a></li>
+                    <li><a href="#">GitHub</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Architecture Guide</a></li>
+                    <li><a href="#">Implementation Workflow</a></li>
+                    <li><a href="#">Troubleshooting</a></li>
+                    <li><a href="#">Best Practices</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="#">Contribute</a></li>
+                    <li><a href="#">Report Issues</a></li>
+                    <li><a href="#">Discussions</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">License</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Affiliate Store Builder. Built with Manus. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
