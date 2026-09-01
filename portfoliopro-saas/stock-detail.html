@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Detail — PortfolioPro</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="saas.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div id="app-shell"></div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="market-data.js"></script>
+<script src="stripe.js"></script>
+<script src="shared-ui.js"></script>
+<script>
+function getHoldings() { return JSON.parse(localStorage.getItem("pp_holdings") || "[]"); }
+
+async function load() {
+  const ticker = new URLSearchParams(location.search).get("ticker") || "AAPL";
+  const holding = getHoldings().find(h => h.ticker === ticker.toUpperCase());
+
+  const quote = await MarketData.getQuote(ticker.toUpperCase());
+  const history = await MarketData.getHistory(ticker.toUpperCase(), "1Y");
+  const price = quote.price;
+
+  const positionValue = holding ? +(holding.shares * price).toFixed(2) : null;
+  const totalReturn = holding ? +(((price - holding.avgCost) / holding.avgCost) * 100).toFixed(2) : null;
+
+  AppShell.render("dashboard", {
+    title: `${ticker.toUpperCase()} ${holding ? '· ' + holding.name : ''}`,
+    subtitle: MarketData.isLive() ? "Live price via Finnhub" : "Demo price data",
+    requireAuth: true,
+    content: `
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <span class="ticker-badge" style="font-size:1.2rem;padding:10px 18px">${ticker.toUpperCase()}</span>
+        <div>
+          <div style="font-size:2rem;font-weight:800">$${price.toLocaleString(undefined,{minimumFractionDigits:2})}</div>
+          <div class="${quote.changePct>=0?'pct-up':'pct-down'}" style="font-weight:600">${quote.change>=0?'+':''}$${quote.change} (${quote.changePct>=0?'+':''}${quote.changePct}%) today</div>
+        </div>
+        <div style="margin-left:auto">
+          <a class="btn btn-primary btn-sm" href="add-investment.html">+ Add Shares</a>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card"><div class="metric-label">Current Price</div><div class="metric-value">$${price.toFixed(2)}</div><div class="metric-sub">${quote.source==='live'?'Live':'Demo data'}</div></div>
+        <div class="metric-card"><div class="metric-label">Position Value</div><div class="metric-value">${positionValue!==null?'$'+positionValue.toLocaleString():'—'}</div><div class="metric-sub">${holding?holding.shares+' shares':'Not held'}</div></div>
+        <div class="metric-card"><div class="metric-label">Total Return</div><div class="metric-value ${totalReturn!==null&&totalReturn>=0?'pct-up':'pct-down'}">${totalReturn!==null?(totalReturn>=0?'+':'')+totalReturn+'%':'—'}</div><div class="metric-sub">${holding?'Avg cost $'+holding.avgCost:''}</div></div>
+        <div class="metric-card"><div class="metric-label">Day Change</div><div class="metric-value ${quote.changePct>=0?'pct-up':'pct-down'}">${quote.changePct>=0?'+':''}${quote.changePct}%</div><div class="metric-sub">${quote.change>=0?'+':''}$${quote.change}</div></div>
+      </div>
+
+      <div class="chart-card" style="margin-top:24px">
+        <div class="table-header"><h3>Price History (1Y)</h3></div>
+        <canvas id="priceChart" height="120"></canvas>
+      </div>
+
+      ${holding ? `
+      <div class="table-wrapper" style="margin-top:24px">
+        <div class="table-header"><h3>Your Position</h3></div>
+        <table class="data-table">
+          <tbody>
+            <tr><td>Shares held</td><td><strong>${holding.shares}</strong></td></tr>
+            <tr><td>Average cost</td><td>$${holding.avgCost}</td></tr>
+            <tr><td>Current value</td><td>$${positionValue.toLocaleString()}</td></tr>
+            <tr><td>Account</td><td>${holding.account}</td></tr>
+            <tr><td>Total return</td><td class="${totalReturn>=0?'pct-up':'pct-down'}">${(totalReturn>=0?'+':'')+totalReturn}%</td></tr>
+          </tbody>
+        </table>
+      </div>` : `
+      <div class="auth-gate-card" style="max-width:100%;margin-top:24px;display:flex;align-items:center;gap:16px;justify-content:space-between">
+        <div>You don't hold <strong>${ticker.toUpperCase()}</strong> yet. Add it to track your position.</div>
+        <a class="btn btn-primary btn-sm" href="add-investment.html">+ Add Position</a>
+      </div>`}
+    `,
+  });
+
+  // draw chart
+  const ctx = document.getElementById('priceChart');
+  if (ctx) new Chart(ctx, {
+    type: 'line',
+    data: { labels: history.map((_,i)=>i), datasets: [{ data: history.map(p=>p.price), borderColor:'#2d6a4f', backgroundColor:'rgba(45,106,79,.12)', fill:true, tension:.3, pointRadius:0, borderWidth:2 }] },
+    options: { responsive:true, plugins:{legend:{display:false}}, scales:{x:{display:false},y:{ticks:{color:'#9aa0aa'}}} }
+  });
+}
+load();
+</script>
+</body>
+</html>

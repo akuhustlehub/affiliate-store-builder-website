@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — PortfolioPro</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="saas.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div id="app-shell"></div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="market-data.js"></script>
+<script src="stripe.js"></script>
+<script src="shared-ui.js"></script>
+<script>
+/* ── Holdings (demo seed data — in LIVE mode these come from Supabase) ── */
+const SEED_HOLDINGS = [
+  { ticker:"AAPL", name:"Apple Inc.", type:"Stock", account:"brokerage", shares:50, avgCost:185.40 },
+  { ticker:"MSFT", name:"Microsoft Corp.", type:"Stock", account:"brokerage", shares:30, avgCost:380.20 },
+  { ticker:"NVDA", name:"NVIDIA Corp.", type:"Stock", account:"brokerage", shares:90, avgCost:62.70 },
+  { ticker:"GOOGL", name:"Alphabet Inc.", type:"Stock", account:"roth", shares:25, avgCost:142.10 },
+  { ticker:"VOO", name:"Vanguard S&P 500", type:"ETF", account:"401k", shares:40, avgCost:478.30 },
+  { ticker:"BTC", name:"Bitcoin", type:"Crypto", account:"crypto", shares:0.8, avgCost:51000 },
+];
+
+function getHoldings() {
+  const stored = localStorage.getItem("pp_holdings");
+  return stored ? JSON.parse(stored) : SEED_HOLDINGS;
+}
+function saveHoldings(h) { localStorage.setItem("pp_holdings", JSON.stringify(h)); }
+
+let liveQuotes = {};
+
+async function loadDashboard() {
+  const user = Auth.getCurrentUser();
+  const tier = Auth.getUserTier();
+  const holdings = getHoldings();
+
+  // Free-tier limit check
+  const maxH = PRICING_TIERS[tier].maxHoldings;
+  const atLimit = tier === "free" && holdings.length >= maxH;
+
+  // Fetch live/demo quotes
+  const tickers = [...new Set(holdings.map(h => h.ticker))];
+  liveQuotes = await MarketData.getQuotes(tickers);
+
+  // Build enriched holdings with live price + value
+  const enriched = holdings.map(h => {
+    const q = liveQuotes[h.ticker] || { price: 0, change: 0, changePct: 0 };
+    const value = +(h.shares * q.price).toFixed(2);
+    const cost = +(h.shares * h.avgCost).toFixed(2);
+    const gain = +(value - cost).toFixed(2);
+    const gainPct = +((gain / cost) * 100).toFixed(2);
+    return { ...h, price: q.price, change: q.change, changePct: q.changePct, value, cost, gain, gainPct, source: q.source };
+  });
+
+  const totalValue = +enriched.reduce((s,h) => s + h.value, 0).toFixed(2);
+  const totalCost = +enriched.reduce((s,h) => s + h.cost, 0).toFixed(2);
+  const totalGain = +(totalValue - totalCost).toFixed(2);
+  const totalGainPct = +((totalGain / totalCost) * 100).toFixed(2);
+  const dayChange = +enriched.reduce((s,h) => s + (h.change * h.shares), 0).toFixed(2);
+
+  const dataSrc = MarketData.isLive() ? "Live prices via Finnhub" : "Demo prices (add Finnhub key for live data)";
+
+  AppShell.render("dashboard", {
+    title: "Dashboard",
+    subtitle: user ? `Welcome back, ${user.email.split("@")[0]} · ${dataSrc}` : dataSrc,
+    requireAuth: true,
+    content: `
+      <!-- Metrics -->
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">Total Portfolio Value</div>
+          <div class="metric-value">$${totalValue.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+          <div class="metric-sub ${totalGain>=0?'pct-up':'pct-down'}">${totalGain>=0?'▲':'▼'} $${Math.abs(totalGain).toLocaleString(undefined,{maximumFractionDigits:2})} (${totalGainPct>=0?'+':''}${totalGainPct}%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Today's Change</div>
+          <div class="metric-value">${dayChange>=0?'+':'-'}$${Math.abs(dayChange).toLocaleString(undefined,{maximumFractionDigits:2})}</div>
+          <div class="metric-sub ${dayChange>=0?'pct-up':'pct-down'}">${dayChange>=0?'▲':'▼'} Today</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total Cost Basis</div>
+          <div class="metric-value">$${totalCost.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+          <div class="metric-sub">Invested capital</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Holdings Tracked</div>
+          <div class="metric-value">${holdings.length}${tier==='free'?` / ${maxH}`:''}</div>
+          <div class="metric-sub">${tier==='free'?'Free plan limit':'Unlimited'}</div>
+        </div>
+      </div>
+
+      ${atLimit ? `
+      <div class="auth-gate-card" style="max-width:100%;margin:20px 0;text-align:left;display:flex;align-items:center;gap:16px;justify-content:space-between">
+        <div><strong>⚠ Free plan limit reached.</strong> You're tracking ${holdings.length} of ${maxH} holdings. Upgrade for unlimited.</div>
+        <a class="btn btn-primary" href="pricing.html">Upgrade →</a>
+      </div>` : ''}
+
+      <!-- Holdings table -->
+      <div class="table-wrapper" style="margin-top:24px">
+        <div class="table-header">
+          <h3>Your Holdings</h3>
+          <a class="btn btn-primary btn-sm" href="add-investment.html">+ Add Position</a>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Ticker</th><th>Name</th><th>Account</th><th>Shares</th><th>Price</th><th>Value</th><th>Day %</th><th>Total Return</th><th></th></tr></thead>
+          <tbody>
+            ${enriched.map(h => `
+              <tr>
+                <td class="asset-cell"><span class="ticker-badge">${h.ticker}</span></td>
+                <td>${h.name}</td>
+                <td>${h.account}</td>
+                <td>${h.shares}</td>
+                <td>$${h.price.toLocaleString(undefined,{minimumFractionDigits:2})}</td>
+                <td>$${h.value.toLocaleString(undefined,{minimumFractionDigits:2})}</td>
+                <td class="${h.changePct>=0?'pct-up':'pct-down'}">${h.changePct>=0?'+':''}${h.changePct}%</td>
+                <td class="${h.gainPct>=0?'pct-up':'pct-down'}">${h.gainPct>=0?'+':''}${h.gainPct}%</td>
+                <td><a href="stock-detail.html?ticker=${h.ticker}" class="btn btn-ghost btn-sm">View</a></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <p style="color:var(--text-mute);font-size:.8rem;margin-top:24px">
+        ${MarketData.isLive() ? "● Prices updated live via Finnhub" : "● Showing demo prices — add your Finnhub API key in config.js for real-time data"}
+      </p>
+    `,
+  });
+}
+
+loadDashboard();
+</script>
+</body>
+</html>

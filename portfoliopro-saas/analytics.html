@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics — PortfolioPro</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="saas.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div id="app-shell"></div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="market-data.js"></script>
+<script src="stripe.js"></script>
+<script src="shared-ui.js"></script>
+<script>
+const tier = Auth.getUserTier();
+AppShell.render("analytics", {
+  title: "Analytics",
+  subtitle: "Deep insights into your portfolio performance",
+  requireAuth: true,
+  gate: "pro",  // free users see upgrade CTA
+  content: `
+    <div class="metric-grid">
+      <div class="metric-card"><div class="metric-label">Volatility (Annual)</div><div class="metric-value" style="color:#f4b400">14.2%</div></div>
+      <div class="metric-card"><div class="metric-label">Sharpe Ratio</div><div class="metric-value" style="color:#52b788">1.28</div></div>
+      <div class="metric-card"><div class="metric-label">Max Drawdown</div><div class="metric-value" style="color:#ff6b6b">-8.4%</div></div>
+      <div class="metric-card"><div class="metric-label">Beta vs S&P</div><div class="metric-value">1.04</div></div>
+    </div>
+    <div class="charts-grid" style="margin-top:24px">
+      <div class="chart-card"><div class="table-header"><h3>Sector Breakdown</h3></div><canvas id="sectorChart" height="180"></canvas></div>
+      <div class="chart-card"><div class="table-header"><h3>Monthly Returns</h3></div><canvas id="monthlyChart" height="180"></canvas></div>
+    </div>
+    <div class="table-wrapper" style="margin-top:24px">
+      <div class="table-header"><h3>Top Movers (YTD)</h3><button class="btn btn-secondary btn-sm" onclick="exportCSV()">📥 Export Report</button></div>
+      <table class="data-table">
+        <thead><tr><th>Rank</th><th>Ticker</th><th>Name</th><th>Return</th></tr></thead>
+        <tbody id="moversBody"></tbody>
+      </table>
+    </div>
+  `,
+});
+
+// Only run chart logic if rendered (i.e., user has access)
+const sectorCanvas = document.getElementById('sectorChart');
+if (sectorCanvas) {
+  const movers = [
+    {rank:1,ticker:'NVDA',name:'NVIDIA Corp',ret:120.32},
+    {rank:2,ticker:'BTC',name:'Bitcoin',ret:45.10},
+    {rank:3,ticker:'AAPL',name:'Apple Inc.',ret:18.40},
+    {rank:4,ticker:'MSFT',name:'Microsoft',ret:14.20},
+    {rank:5,ticker:'GOOGL',name:'Alphabet',ret:9.80},
+    {rank:6,ticker:'VOO',name:'Vanguard S&P 500',ret:7.30},
+  ];
+  document.getElementById('moversBody').innerHTML = movers.map(m=>`
+    <tr><td>${m.rank}</td><td><span class="ticker-badge">${m.ticker}</span></td><td>${m.name}</td><td class="pct-up">+${m.ret}%</td></tr>`).join('');
+
+  new Chart(sectorCanvas, {
+    type:'doughnut',
+    data:{labels:['Technology','Crypto','Broad Index','Other'],datasets:[{data:[45,20,25,10],backgroundColor:['#2d6a4f','#40916c','#52b788','#74c69d']}]},
+    options:{plugins:{legend:{position:'bottom',labels:{color:'#9aa0aa'}}}}
+  });
+  new Chart(document.getElementById('monthlyChart'),{
+    type:'bar',
+    data:{labels:['Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],
+      datasets:[{data:[3.2,-1.1,4.5,2.1,5.3,-0.8,6.1,1.2,3.8,-1.5,2.4,4.0],backgroundColor:document.getElementById('monthlyChart').dataset,
+        backgroundColor:(c)=>{const v=c.parsed?.y ?? c.raw; return v>=0?'#2d6a4f':'#c0504d'}}]},
+    options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#9aa0aa'}},y:{ticks:{color:'#9aa0aa'}}}}
+  });
+
+  window.exportCSV = function() {
+    const rows = [['PortfolioPro Analytics Report'],['Generated',new Date().toLocaleString()],[],
+      ['RISK METRICS'],['Volatility','14.2%'],['Sharpe','1.28'],['Max Drawdown','-8.4%'],['Beta','1.04'],[],
+      ['TOP MOVERS'],['Rank','Ticker','Name','Return %']];
+    movers.forEach(m=>rows.push([m.rank,m.ticker,m.name,m.ret]));
+    const csv = rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download=`portfoliopro-analytics-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    showToast('Report exported ✅','success');
+  };
+}
+</script>
+</body>
+</html>
