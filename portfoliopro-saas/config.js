@@ -1,9 +1,8 @@
 /* ============================================================
    PortfolioPro SaaS — Configuration
    ============================================================
-   This is the ONLY file you need to edit to go live.
-   Paste your API keys below. Leave them empty ("") to run in
-   DEMO MODE (uses sample data — perfect for testing & demos).
+   API keys are loaded from environment variables (.env.local).
+   This keeps sensitive credentials out of version control.
 
    HOW TO GET YOUR KEYS (all free to start):
    ─────────────────────────────────────────────────────────
@@ -25,22 +24,21 @@
 
 const SAAS_CONFIG = {
   // ── Supabase (auth + database) ──────────────────────────
-  supabaseUrl: "",          // e.g. "https://abcdefgh.supabase.co"
-  supabaseAnonKey: "",      // your anon public key
+  supabaseUrl: import.meta.env.VITE_SUPABASE_URL || "",
+  supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || "",
 
   // ── Finnhub (live market data) ──────────────────────────
-  finnhubApiKey: "",        // your Finnhub API key
+  finnhubApiKey: import.meta.env.VITE_FINNHUB_API_KEY || "",
 
   // ── Stripe (payments) ───────────────────────────────────
-  stripePublishableKey: "", // pk_live_... or pk_test_...
-  // Stripe Payment Links (create these in Stripe Dashboard → Payment Links)
-  stripeProLink: "",        // checkout URL for Pro tier ($12/mo)
-  stripePremiumLink: "",    // checkout URL for Premium tier ($29/mo)
+  stripePublishableKey: import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || "",
+  stripeProLink: import.meta.env.VITE_STRIPE_PRO_LINK || "",
+  stripePremiumLink: import.meta.env.VITE_STRIPE_PREMIUM_LINK || "",
 
   // ── App settings ────────────────────────────────────────
   appName: "PortfolioPro",
-  appUrl: "",               // your deployed SaaS URL (for Stripe redirects)
-  freeTierLimit: 5,         // max holdings a free user can track
+  appUrl: import.meta.env.VITE_APP_URL || "",
+  freeTierLimit: 5, // max holdings a free user can track
 };
 
 // ── Derived: what mode are we in? ─────────────────────────
@@ -63,3 +61,5 @@ if (typeof window !== "undefined") {
   window.HAS_STRIPE = HAS_STRIPE;
   window.PRICING_TIERS = PRICING_TIERS;
 }
+
+export { SAAS_CONFIG, IS_LIVE, HAS_LIVE_DATA, HAS_STRIPE, PRICING_TIERS };
