@@ -1,0 +1,19 @@
+# Environment variables (sensitive keys)
+.env.local
+.env.*.local
+.env
+
+# Dependencies
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
