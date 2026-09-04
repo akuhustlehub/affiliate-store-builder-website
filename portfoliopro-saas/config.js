@@ -29,10 +29,10 @@ const SAAS_CONFIG = {
   supabaseAnonKey: "",      // your anon public key
 
   // ── Finnhub (live market data) ──────────────────────────
-  finnhubApiKey: "",        // your Finnhub API key
+  finnhubApiKey: "dab6vt9r01qlf7h0ppkgdab6vt9r01qlf7h0ppl0",  // live Finnhub key
 
   // ── Stripe (payments) ───────────────────────────────────
-  stripePublishableKey: "", // pk_live_... or pk_test_...
+  stripePublishableKey: "pk_test_51TjdMRHgCsTJtuuZmt76AiHoUWkZB4yhtYsuPLQEK2O6GXzkhz631J4sQtQ3llQsyNxtuegujZtcmg4tXLv1fIL400KBblCa7Q", // pk_test_ (test mode)
   // Stripe Payment Links (create these in Stripe Dashboard → Payment Links)
   stripeProLink: "",        // checkout URL for Pro tier ($12/mo)
   stripePremiumLink: "",    // checkout URL for Premium tier ($29/mo)
