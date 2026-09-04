@@ -20,6 +20,17 @@ const MarketData = (function () {
     AGG: 97.80, SCHD: 78.40,
   };
 
+  // Finnhub uses different symbols for crypto (BINANCE:BTCUSDT etc.)
+  const CRYPTO_MAP = {
+    BTC: "BINANCE:BTCUSDT",
+    ETH: "BINANCE:ETHUSDT",
+    SOL: "BINANCE:SOLUSDT",
+    DOGE: "BINANCE:DOGEUSDT",
+    ADA: "BINANCE:ADAUSDT",
+    XRP: "BINANCE:XRPUSDT",
+  };
+  const CRYPTO_TICKERS = new Set(Object.keys(CRYPTO_MAP));
+
   // small random walk for demo "live-ish" feel
   function demoQuote(ticker) {
     const base = DEMO_PRICES[ticker] || 100;
@@ -31,7 +42,9 @@ const MarketData = (function () {
   }
 
   async function liveQuote(ticker) {
-    const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(ticker)}&token=${SAAS_CONFIG.finnhubApiKey}`;
+    // Map crypto tickers to Finnhub's exchange:pair format
+    const symbol = CRYPTO_TICKERS.has(ticker) ? CRYPTO_MAP[ticker] : ticker;
+    const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${SAAS_CONFIG.finnhubApiKey}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error("Finnhub request failed");
     const d = await res.json();
@@ -76,10 +89,12 @@ const MarketData = (function () {
       if (!HAS_LIVE_DATA) return demoHistory(ticker, range);
       // Finnhub free candle endpoint (daily, past year max)
       try {
+        const symbol = CRYPTO_TICKERS.has(ticker) ? CRYPTO_MAP[ticker] : ticker;
+        const endpoint = CRYPTO_TICKERS.has(ticker) ? "crypto/candle" : "stock/candle";
         const to = Math.floor(Date.now() / 1000);
         const from = to - (range === "1M" ? 2592000 : range === "3M" ? 7776000 : 31536000);
         const res = await fetch(
-          `https://finnhub.io/api/v1/stock/candle?symbol=${ticker}&resolution=D&from=${from}&to=${to}&token=${SAAS_CONFIG.finnhubApiKey}`
+          `https://finnhub.io/api/v1/${endpoint}?symbol=${encodeURIComponent(symbol)}&resolution=D&from=${from}&to=${to}&token=${SAAS_CONFIG.finnhubApiKey}`
         );
         const d = await res.json();
         if (d.s === "ok" && d.c) return d.c.map((price, i) => ({ t: i, price }));
