@@ -89,8 +89,10 @@ const Auth = (function () {
       const sb = await initSupabase();
       const { data, error } = await sb.auth.signUp({ email, password });
       if (error) return { user: null, error: error.message };
-      const user = data.user ? { id: data.user.id, email: data.user.email, tier: "free" } : null;
-      if (user) { localStorage.setItem("pp_current_user", JSON.stringify(user)); notify(user); }
+      // If session is null, email confirmation is required
+      const needsConfirmation = !data.session;
+      const user = data.user ? { id: data.user.id, email: data.user.email, tier: "free", email_confirmed: !!data.session, needsConfirmation } : null;
+      if (user && data.session) { localStorage.setItem("pp_current_user", JSON.stringify(user)); notify(user); }
       return { user, error: null };
     },
 
