@@ -70,8 +70,14 @@
     const { user, error } = await Auth.signUp(email, pw);
     btn.textContent = "Create Account →"; btn.disabled = false;
     if (error) return showErr(error);
-    showToast && showToast("Account created! Welcome to PortfolioPro 🎉", "success");
-    setTimeout(() => window.location.href = "index.html", 800);
+    // Supabase may require email confirmation before session is active
+    if (user && !user.email_confirmed && user.needsConfirmation) {
+      showToast && showToast("Account created! Check your email to confirm, then sign in. 📧", "success");
+      setTimeout(() => window.location.href = "login.html", 2000);
+    } else {
+      showToast && showToast("Account created! Welcome to PortfolioPro 🎉", "success");
+      setTimeout(() => window.location.href = "index.html", 800);
+    }
   });
 </script>
 </body>
