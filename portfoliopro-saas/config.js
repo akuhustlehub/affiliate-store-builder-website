@@ -25,8 +25,8 @@
 
 const SAAS_CONFIG = {
   // ── Supabase (auth + database) ──────────────────────────
-  supabaseUrl: "",          // e.g. "https://abcdefgh.supabase.co"
-  supabaseAnonKey: "",      // your anon public key
+  supabaseUrl: "https://isegtuduisxotcxoaccv.supabase.co",  // live Supabase project
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzZWd0dWR1aXN4b3RjeG9hY2N2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyNDEwNjEsImV4cCI6MjEwMzgxNzA2MX0.MKofyb70DoQK6YdxtW9jks5QrxIUd5_DB2Nr1V6Iazs",  // anon public key (frontend-safe)
 
   // ── Finnhub (live market data) ──────────────────────────
   finnhubApiKey: "dab6vt9r01qlf7h0ppkgdab6vt9r01qlf7h0ppl0",  // live Finnhub key
